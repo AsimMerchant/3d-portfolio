@@ -1,0 +1,174 @@
+You are the **lead orchestrator** for rebuilding my personal portfolio from scratch.
+
+## Goal
+
+Build a distinctive, production-quality **3D portfolio website for Asim Merchant** that feels intentionally designed—not like an AI-generated résumé template.
+
+The portfolio should tell one clear story:
+
+**Embedded systems / firmware engineer → broader software engineer → now building software much faster with AI as part of the engineering workflow.**
+
+I want the site itself to demonstrate that evolution.
+
+## First: understand me before designing
+
+Inspect and use these as source material:
+
+- My latest **resume in the current workspace** — treat this as the source of truth for employment/history.
+- Existing portfolio: https://asimmerchant.github.io/my-portfolio-website/
+- GitHub: https://github.com/AsimMerchant
+- My flagship project: https://github.com/AsimMerchant/MRP-ANDROID
+
+Do not blindly migrate the old portfolio.
+
+Extract the strongest story, technical accomplishments, personality, and evidence from these sources. Do not invent accomplishments, numbers, technologies, or claims.
+
+### Projects
+
+**MRP-ANDROID is the project I am genuinely proud of. Treat it as a flagship case study, not one card in a generic project grid.**
+
+Explore the repository deeply enough to understand what was actually built, why it was difficult, its architecture, Bluetooth/printing work, offline/multi-device synchronization, QR workflows, performance/reliability work, etc.
+
+Do **not** pad the portfolio with mediocre GitHub repositories just to make a Projects section look full.
+
+If this new portfolio itself turns out exceptionally well, it can become the second featured project.
+
+---
+
+# Design exploration BEFORE implementation
+
+I have two design avenues available:
+
+1. **OpenDesign**
+   - Already installed locally under `~/Applications/`
+   - https://github.com/nexu-io/open-design
+   - Use its Codex/local integration where useful.
+
+2. **Variant**
+   - https://variant.com/
+   - Use it to generate strong visual/UI directions and references.
+
+I want you to **actively explore both**, rather than arbitrarily choosing one.
+
+Generate multiple serious portfolio directions through OpenDesign and multiple directions through Variant using the same underlying creative brief.
+
+If Variant requires browser/manual interaction that you cannot directly automate, prepare the exact concise Variant prompt required, obtain/review its generated output wherever possible, and continue from there.
+
+Then act as a **design critic**.
+
+Compare the strongest outputs from both approaches for:
+
+- originality / taste
+- how well they represent *me*
+- storytelling
+- quality of 3D interaction
+- typography and composition
+- technical credibility
+- ability to showcase MRP-ANDROID properly
+- mobile experience
+- accessibility
+- performance
+- feasibility of implementing it exceptionally well
+
+You may select one direction or deliberately combine the strongest ideas from multiple directions.
+
+**Do not start blindly coding the first generated design.**
+
+---
+
+# Creative direction
+
+I specifically want a **3D website**, but 3D must have a reason to exist.
+
+Explore visual metaphors connected to my background: hardware becoming software, signals/data flowing through systems, circuit traces transitioning into application architecture, physical systems becoming digital systems, layers of abstraction, etc.
+
+This is inspiration, not a mandatory literal implementation. Surprise me if you discover a better concept.
+
+The experience should feel technically sophisticated, memorable and modern while still making it extremely easy to understand who I am and what I have built.
+
+Avoid the usual AI-portfolio clichés:
+
+- giant glowing gradient blobs
+- random floating spheres
+- pointless particle backgrounds
+- excessive glassmorphism
+- generic Bento grids everywhere
+- skill percentage bars
+- huge lists of technology logos
+- fake terminal interfaces unless conceptually justified
+- overdone cyberpunk/neon aesthetics
+- animations that exist only because they can
+
+Think **tasteful engineering + strong art direction**, not “developer portfolio template.”
+
+---
+
+# Content hierarchy
+
+Prefer a focused site over a huge one.
+
+Likely hierarchy:
+
+1. Strong hero / identity
+2. My engineering evolution and selected experience
+3. **MRP-ANDROID flagship case study**
+4. Selected technical capabilities where they add evidence
+5. About / philosophy / how I work with AI
+6. Contact
+
+You may change this structure if your chosen concept produces something better.
+
+My résumé should inform the website; the website should **not look like my résumé pasted into HTML**.
+
+---
+
+# Engineering quality
+
+Choose the frontend/3D stack based on the selected design rather than because it is fashionable.
+
+Whatever you choose must be:
+
+- production quality
+- responsive
+- excellent on desktop and mobile
+- smooth without cooking the GPU
+- progressively enhanced where appropriate
+- respectful of `prefers-reduced-motion`
+- usable if WebGL/3D is unavailable
+- accessible
+- SEO-friendly
+- fast to load
+- maintainable
+
+Lazy-load expensive visual elements and make sensible performance trade-offs.
+
+---
+
+# Agent orchestration
+
+You are the primary orchestrator and retain final responsibility for coherence and quality.
+
+Use `AGENTS.md` and create/delegate to specialized agents wherever useful—for example:
+
+- portfolio/repository researcher
+- content/storytelling editor
+- OpenDesign explorer
+- Variant/design-reference explorer
+- design critic/art director
+- 3D/frontend specialist
+- accessibility/performance reviewer
+- final QA/reviewer
+
+These are examples, not a required fixed team. Create only the agents that materially improve the work.
+
+Have agents critique each other's work where valuable.
+
+**You make the final decisions and integrate the result.**
+
+---
+
+Work autonomously and make reasonable design/engineering decisions instead of asking me about every minor preference.
+
+The standard is not merely “better than my old portfolio.”
+
+The standard is: **something I would be proud to point at as evidence of what I can now build.**

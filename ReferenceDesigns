@@ -1,0 +1,27 @@
+## 3D / interaction references
+
+Before proposing the final visual direction, study these references:
+
+- **Bruno Simon** — https://bruno-simon.com/
+  - Study how the entire portfolio is built around one understandable 3D interaction metaphor.
+  - Do **not** imitate the car/game concept.
+  - Take away the idea that 3D should define the experience rather than decorate it.
+
+- **Lusion** — https://lusion.co/projects/
+  - Primary visual-quality reference.
+  - Study their combination of restrained typography, cinematic transitions, real-time 3D, scroll choreography and clean information hierarchy.
+  - Pay particular attention to their **Devin AI** project: https://lusion.co/projects/devin_ai/
+
+- **Active Theory** — https://activetheory.net/
+  - Use primarily as a technical/interaction benchmark for what browser-based 3D can feel like.
+  - Do not sacrifice portfolio usability just to reach this level of visual complexity.
+
+These are references, **not templates to reproduce**.
+
+For my portfolio, aim for something closer to:
+
+**Lusion's visual restraint and art direction + Bruno Simon's strong central interaction idea + selective Active Theory-level technical ambition.**
+
+The concept should still originate from **my own engineering story**: embedded/hardware → systems → software → AI-assisted engineering.
+
+Have the design agents explicitly explain what they borrowed *in principle* from these references and how they transformed those principles into something original to me.

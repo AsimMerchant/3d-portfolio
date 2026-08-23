@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Field Ledger is Asim Merchant's portfolio, centered on MRP-ANDROID and software built for real physical constraints.">
+  <title>Field Ledger | Asim Merchant</title>
+  <style>
+    /* design-systems/editorial/tokens.css
+     * Structured token bindings for Editorial.
+     * editorial publishing language with warm paper surfaces, serif display type, and composed story cards.
+     */
+
+    :root {
+      --bg: #fbf7f0;
+      --surface: #fffdf8;
+      --surface-warm: #f1e6d6;
+      --fg: #1f1a16;
+      --fg-2: #4b4038;
+      --muted: #7d7168;
+      --meta: #9a5a2f;
+      --border: #ded3c5;
+      --border-soft: #eee5da;
+      --accent: #9a5a2f;
+      --accent-on: #ffffff;
+      --accent-hover: color-mix(in oklab, var(--accent), black 8%);
+      --accent-active: color-mix(in oklab, var(--accent), black 14%);
+      --success: #4f8a4f;
+      --warn: #c9822f;
+      --danger: #b33a3a;
+      --font-display: Georgia, "Times New Roman", serif;
+      --font-body: "Source Serif Pro", Georgia, serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+      --text-xs: 12px;
+      --text-sm: 14px;
+      --text-base: 18px;
+      --text-lg: 21px;
+      --text-xl: 30px;
+      --text-2xl: 44px;
+      --text-3xl: 66px;
+      --text-4xl: 92px;
+      --leading-body: 1.65;
+      --leading-tight: 1;
+      --tracking-display: -0.02em;
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-12: 48px;
+      --section-y-desktop: 112px;
+      --section-y-tablet: 80px;
+      --section-y-phone: 56px;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-pill: 9999px;
+      --elev-flat: none;
+      --elev-ring: 0 0 0 1px var(--border);
+      --elev-raised: 0 20px 50px rgba(31, 26, 22, 0.12);
+      --focus-ring: 0 0 0 4px rgba(154, 90, 47, 0.24);
+      --motion-fast: 180ms;
+      --motion-base: 280ms;
+      --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+      --container-max: 1120px;
+      --container-gutter-desktop: 36px;
+      --container-gutter-tablet: 24px;
+      --container-gutter-phone: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; color-scheme: light; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      line-height: var(--leading-body);
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .17;
+      background-image:
+        repeating-linear-gradient(0deg, transparent 0 3px, color-mix(in oklab, var(--fg), transparent 96%) 4px),
+        radial-gradient(circle at 20% 30%, color-mix(in oklab, var(--accent), transparent 94%) 0 1px, transparent 1.4px);
+      background-size: auto, 11px 13px;
+      z-index: 8;
+    }
+    a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--radius-sm); }
+    .skip-link { position: fixed; top: var(--space-3); left: var(--space-3); transform: translateY(-180%); background: var(--fg); color: var(--surface); padding: var(--space-3) var(--space-4); z-index: 20; }
+    .skip-link:focus { transform: none; }
+    .container { width: min(100% - 2 * var(--container-gutter-desktop), var(--container-max)); margin-inline: auto; }
+    .mono { font-family: var(--font-mono); }
+    .eyebrow { font: 600 var(--text-xs)/1.5 var(--font-mono); letter-spacing: .09em; text-transform: uppercase; color: var(--accent); }
+    h1, h2, h3 { font-family: var(--font-display); margin: 0; font-weight: 500; letter-spacing: var(--tracking-display); }
+    h1 { font-size: clamp(50px, 7.2vw, var(--text-4xl)); line-height: .96; max-width: 9.6ch; }
+    h2 { font-size: clamp(38px, 5vw, var(--text-3xl)); line-height: 1.02; max-width: 13ch; }
+    h3 { font-size: var(--text-xl); line-height: 1.16; }
+    p { margin: 0; }
+    .lead { color: var(--fg-2); font-size: var(--text-lg); max-width: 58ch; }
+
+    .site-header { min-height: 72px; display: flex; align-items: center; border-bottom: 1px solid var(--border); position: relative; z-index: 4; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); }
+    .wordmark { text-decoration: none; font: 600 var(--text-sm)/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+    .nav-links { display: flex; align-items: center; gap: var(--space-6); font-size: var(--text-sm); }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover { text-decoration: underline; }
+
+    .hero { min-height: calc(100dvh - 72px); display: grid; align-items: center; padding: clamp(48px, 8vh, 88px) 0; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(260px, .75fr); gap: clamp(40px, 8vw, 108px); align-items: end; }
+    .hero-copy { display: grid; gap: var(--space-6); }
+    .hero-copy .lead { max-width: 38ch; }
+    .text-link { width: fit-content; font-weight: 600; transition: color var(--motion-fast) var(--ease-standard); }
+    .text-link:hover { color: var(--accent-hover); }
+    .identity-note { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; border-top: 1px solid var(--fg); padding-top: var(--space-4); gap: var(--space-12); }
+    .identity-note strong { display: block; font-family: var(--font-mono); font-size: var(--text-sm); letter-spacing: .02em; }
+    .identity-note p { color: var(--fg-2); max-width: 28ch; }
+    .constraint-line { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--border); margin-top: var(--space-8); }
+    .constraint-line span { padding: var(--space-4) var(--space-3) 0 0; font: var(--text-xs)/1.5 var(--font-mono); color: var(--muted); }
+
+    .workflow { border-top: 1px solid var(--border); }
+    .workflow-intro { padding: var(--section-y-desktop) 0 var(--space-12); display: grid; gap: var(--space-6); }
+    .workflow-intro p { max-width: 52ch; }
+    .workflow-stage { height: 420vh; position: relative; }
+    .workflow-marker { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; }
+    .workflow-marker[data-marker="0"] { top: 12%; }
+    .workflow-marker[data-marker="1"] { top: 37%; }
+    .workflow-marker[data-marker="2"] { top: 62%; }
+    .workflow-marker[data-marker="3"] { top: 87%; }
+    .workflow-sticky { position: sticky; top: 0; height: 100dvh; min-height: 680px; display: grid; grid-template-columns: minmax(300px, .72fr) minmax(540px, 1.28fr); align-items: center; gap: var(--space-8); overflow: hidden; }
+    .step-copy { position: relative; min-height: 340px; }
+    .step-panel { position: absolute; inset: 0; display: grid; align-content: center; gap: var(--space-5); opacity: 0; transform: translateY(18px); pointer-events: none; transition: opacity var(--motion-base) var(--ease-standard), transform var(--motion-base) var(--ease-standard); }
+    .step-panel.active { opacity: 1; transform: none; pointer-events: auto; }
+    .step-index { font: 600 var(--text-xs)/1 var(--font-mono); letter-spacing: .09em; color: var(--accent); }
+    .step-panel h3 { font-size: clamp(34px, 4vw, 54px); max-width: 8ch; }
+    .step-panel p { max-width: 32ch; color: var(--fg-2); }
+    .step-tabs { display: flex; gap: var(--space-2); margin-top: var(--space-4); }
+    .step-tab { border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--fg); min-width: 44px; min-height: 44px; font: 600 var(--text-xs)/1 var(--font-mono); cursor: pointer; transition: background var(--motion-fast), border-color var(--motion-fast), transform 90ms; }
+    .step-tab:hover, .step-tab[aria-current="step"] { background: var(--fg); color: var(--surface); border-color: var(--fg); }
+    .step-tab:active { transform: translateY(1px); }
+
+    .scene-shell { perspective: 1200px; height: min(78vh, 720px); display: grid; place-items: center; }
+    .scene { --step: 0; position: relative; width: min(100%, 690px); aspect-ratio: 1 / .86; transform-style: preserve-3d; transform: rotateX(58deg) rotateZ(-18deg); }
+    .field-mat { position: absolute; inset: 9% 3%; background: var(--surface-warm); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--elev-raised); transform: translateZ(-8px); }
+    .field-mat::after { content: "MRP / FIELD RECORD"; position: absolute; bottom: var(--space-4); left: var(--space-5); font: 600 var(--text-xs)/1 var(--font-mono); letter-spacing: .08em; color: var(--muted); }
+    .phone, .printer, .qr-card, .ledger { position: absolute; transform-style: preserve-3d; transition: filter var(--motion-base), opacity var(--motion-base); }
+    .phone { width: 27%; height: 52%; left: 13%; top: 22%; background: var(--fg); border: 6px solid var(--fg); border-radius: var(--radius-lg); transform: translateZ(18px); box-shadow: 14px 18px 22px color-mix(in oklab, var(--fg), transparent 78%); }
+    .phone-screen { height: 100%; background: var(--surface); border-radius: var(--radius-md); padding: var(--space-4); display: grid; grid-template-rows: auto 1fr auto; gap: var(--space-3); overflow: hidden; }
+    .phone-screen::before { content: "MRP-ANDROID"; font: 600 9px/1 var(--font-mono); letter-spacing: .06em; }
+    .scan-frame { border: 1px solid var(--accent); border-radius: var(--radius-sm); display: grid; place-items: center; font: 10px/1.4 var(--font-mono); color: var(--fg-2); text-align: center; }
+    .queue-mark { height: 5px; background: var(--border); box-shadow: 0 10px 0 var(--border-soft), 0 20px 0 var(--border-soft); }
+    .qr-card { width: 22%; aspect-ratio: 1.25; left: 43%; top: 13%; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); transform: translateZ(10px); box-shadow: var(--elev-raised); padding: var(--space-3); }
+    .qr-pattern { width: 55%; aspect-ratio: 1; background: repeating-conic-gradient(var(--fg) 0 25%, var(--surface) 0 50%) 50% / 8px 8px; border: 4px solid var(--surface); box-shadow: 0 0 0 1px var(--fg); }
+    .qr-card small { display: block; margin-top: var(--space-2); font: 8px/1.25 var(--font-mono); color: var(--muted); }
+    .ledger { width: 33%; height: 33%; left: 42%; top: 48%; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); transform: translateZ(12px); padding: var(--space-4); box-shadow: var(--elev-raised); }
+    .ledger::before { content: "SYNC LEDGER"; font: 600 9px/1 var(--font-mono); letter-spacing: .08em; }
+    .ledger-lines { margin-top: var(--space-4); display: grid; gap: var(--space-3); }
+    .ledger-lines i { display: block; height: 1px; background: var(--border); position: relative; }
+    .ledger-lines i::after { content: ""; position: absolute; left: 0; top: -2px; width: 26%; height: 5px; background: var(--fg-2); }
+    .printer { width: 24%; height: 30%; right: 6%; top: 23%; background: var(--fg-2); border-radius: var(--radius-md); transform: translateZ(28px); box-shadow: 16px 20px 24px color-mix(in oklab, var(--fg), transparent 75%); }
+    .printer::before { content: ""; position: absolute; width: 76%; height: 10px; left: 12%; top: 24%; background: var(--fg); border-radius: var(--radius-sm); }
+    .receipt { position: absolute; width: 68%; height: 74%; left: 16%; top: 28%; background: var(--surface); border: 1px solid var(--border); padding: var(--space-3); transform: translateZ(-2px); transition: transform 420ms var(--ease-standard); }
+    .receipt::before { content: "LABEL\A RECORD / READY\A ███  ██"; white-space: pre; font: 8px/1.7 var(--font-mono); color: var(--fg); }
+    .record-chip { position: absolute; width: 34px; height: 24px; border-radius: var(--radius-sm); background: var(--accent); color: var(--accent-on); display: grid; place-items: center; font: 600 9px/1 var(--font-mono); transform: translate3d(330px, 92px, 48px) rotateZ(18deg); transition: transform 700ms var(--ease-standard); z-index: 3; }
+    .scene[data-step="1"] .record-chip { transform: translate3d(180px, 260px, 50px) rotateZ(18deg); }
+    .scene[data-step="2"] .record-chip { transform: translate3d(360px, 320px, 48px) rotateZ(18deg); }
+    .scene[data-step="3"] .record-chip { transform: translate3d(535px, 172px, 65px) rotateZ(18deg); }
+    .scene[data-step="0"] .qr-card, .scene[data-step="1"] .phone, .scene[data-step="2"] .ledger, .scene[data-step="3"] .printer { filter: drop-shadow(0 0 8px color-mix(in oklab, var(--accent), transparent 58%)); }
+    .scene[data-step="3"] .receipt { transform: translateY(58%) translateZ(-2px); }
+    .route-line { position: absolute; left: 30%; top: 29%; width: 50%; height: 42%; border: 1px dashed var(--muted); border-left-color: transparent; border-radius: 50%; transform: translateZ(2px); opacity: .6; }
+
+    .case-study { background: var(--surface); border-block: 1px solid var(--border); padding: var(--section-y-desktop) 0; }
+    .case-head { display: grid; gap: var(--space-6); margin-bottom: var(--space-12); }
+    .evidence-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: clamp(32px, 7vw, 88px); align-items: start; }
+    .evidence-main { display: grid; gap: var(--space-8); }
+    .evidence-main > p { font-size: clamp(22px, 3vw, 32px); line-height: 1.35; max-width: 32ch; }
+    .evidence-list { border-top: 1px solid var(--fg); }
+    .evidence-item { display: grid; grid-template-columns: 120px 1fr; gap: var(--space-5); padding: var(--space-6) 0; border-bottom: 1px solid var(--border); }
+    .evidence-item dt { font: 600 var(--text-xs)/1.5 var(--font-mono); letter-spacing: .04em; }
+    .evidence-item dd { margin: 0; color: var(--fg-2); }
+    .case-aside { position: sticky; top: var(--space-8); background: var(--surface-warm); border-radius: var(--radius-lg); padding: var(--space-8); box-shadow: var(--elev-ring); }
+    .case-aside h3 { margin-bottom: var(--space-4); }
+    .case-aside p { color: var(--fg-2); }
+    .constraint-tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-6); }
+    .constraint-tags span { border: 1px solid var(--border); border-radius: var(--radius-pill); padding: var(--space-2) var(--space-3); font: var(--text-xs)/1 var(--font-mono); background: var(--surface); }
+
+    .career { padding: var(--section-y-desktop) 0; }
+    .career header { display: grid; gap: var(--space-5); margin-bottom: var(--space-12); }
+    .career header p { max-width: 48ch; }
+    .career-track { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--fg); }
+    .role { padding: var(--space-6) var(--space-5) var(--space-6) 0; border-right: 1px solid var(--border); }
+    .role:last-child { border-right: 0; padding-right: 0; padding-left: var(--space-5); }
+    .role + .role { padding-left: var(--space-5); }
+    .role time { font: var(--text-xs)/1.5 var(--font-mono); color: var(--muted); }
+    .role h3 { font-size: var(--text-lg); margin: var(--space-4) 0; }
+    .role p { font-size: var(--text-sm); color: var(--fg-2); }
+
+    .current { padding: var(--section-y-desktop) 0; background: var(--surface-warm); }
+    .current-grid { display: grid; grid-template-columns: .75fr 1.25fr; gap: clamp(40px, 9vw, 120px); align-items: start; }
+    .current-copy { display: grid; gap: var(--space-6); }
+    .machine-sheet { background: var(--surface); padding: var(--space-8); border-radius: var(--radius-lg); box-shadow: var(--elev-raised); transform: rotate(.8deg); }
+    .machine-sheet h3 { border-bottom: 1px solid var(--fg); padding-bottom: var(--space-4); }
+    .machine-flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: var(--space-3); align-items: center; margin: var(--space-8) 0; font: 600 var(--text-xs)/1.4 var(--font-mono); text-align: center; }
+    .machine-flow b { border: 1px solid var(--border); padding: var(--space-4) var(--space-2); border-radius: var(--radius-sm); }
+    .machine-sheet p { color: var(--fg-2); }
+
+    .philosophy { padding: var(--section-y-desktop) 0; }
+    .philosophy-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(40px, 8vw, 96px); }
+    .principles { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--fg); }
+    .principles li { padding: var(--space-5) 0; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 2ch 1fr; gap: var(--space-4); }
+    .principles b { font-family: var(--font-mono); color: var(--accent); }
+    .principles span { color: var(--fg-2); }
+
+    .contact { padding: var(--section-y-desktop) 0 var(--space-12); border-top: 1px solid var(--fg); }
+    .contact-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: var(--space-8); align-items: end; }
+    .contact h2 { max-width: 10ch; }
+    .contact-action { justify-self: end; display: grid; gap: var(--space-4); }
+    .btn { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; border-radius: var(--radius-md); padding: 0 var(--space-5); font: 600 var(--text-sm)/1 var(--font-body); letter-spacing: .02em; text-decoration: none; transition: background var(--motion-fast), color var(--motion-fast), transform 90ms; }
+    .btn-primary { background: var(--accent); color: var(--accent-on); border: 1px solid var(--accent); }
+    .btn-primary:hover { background: var(--accent-hover); color: var(--accent-on); }
+    .btn-primary:active { background: var(--accent-active); transform: translateY(1px); }
+    .contact-action small { color: var(--muted); font: var(--text-xs)/1.5 var(--font-mono); }
+    footer { border-top: 1px solid var(--border); padding: var(--space-5) 0; color: var(--muted); font: var(--text-xs)/1.5 var(--font-mono); }
+    .footer-row { display: flex; justify-content: space-between; gap: var(--space-4); }
+    .mobile-sequence { display: none; }
+
+    @media (max-width: 900px) {
+      .container { width: min(100% - 2 * var(--container-gutter-tablet), var(--container-max)); }
+      .hero-grid, .evidence-grid, .current-grid, .philosophy-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero { min-height: auto; }
+      .identity-note { min-height: 220px; }
+      .workflow-stage { height: auto; }
+      .workflow-sticky { display: none; }
+      .mobile-sequence { display: grid; gap: var(--space-6); padding-bottom: var(--section-y-tablet); }
+      .mobile-step { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-6); display: grid; grid-template-columns: 64px 1fr; gap: var(--space-5); }
+      .mobile-step .glyph { width: 64px; height: 64px; background: var(--surface-warm); border: 1px solid var(--border); border-radius: var(--radius-sm); display: grid; place-items: center; font: 600 var(--text-xs)/1 var(--font-mono); color: var(--accent); }
+      .mobile-step h3 { font-size: var(--text-lg); margin-bottom: var(--space-2); }
+      .mobile-step p { color: var(--fg-2); font-size: var(--text-sm); }
+      .case-aside { position: static; }
+      .career-track { grid-template-columns: 1fr 1fr; }
+      .role:nth-child(2) { border-right: 0; }
+      .role:nth-child(3), .role:nth-child(4) { border-top: 1px solid var(--border); }
+      .contact-action { justify-self: start; }
+    }
+
+    @media (max-width: 620px) {
+      .container { width: min(100% - 2 * var(--container-gutter-phone), var(--container-max)); }
+      .nav-links a:not(:last-child) { display: none; }
+      h1 { font-size: clamp(48px, 16vw, 66px); }
+      h2 { font-size: clamp(38px, 12vw, 52px); }
+      .hero { padding: var(--section-y-phone) 0; }
+      .constraint-line { grid-template-columns: 1fr; gap: var(--space-2); }
+      .workflow-intro, .case-study, .career, .current, .philosophy, .contact { padding-block: var(--section-y-phone); }
+      .career-track { grid-template-columns: 1fr; }
+      .role, .role + .role, .role:last-child { padding: var(--space-5) 0; border-right: 0; border-top: 1px solid var(--border); }
+      .career-track .role:first-child { border-top: 0; }
+      .evidence-item { grid-template-columns: 1fr; gap: var(--space-2); }
+      .machine-flow { grid-template-columns: 1fr; }
+      .machine-flow span { transform: rotate(90deg); }
+      .mobile-step { grid-template-columns: 1fr; }
+      .footer-row { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+    }
+    @media print {
+      body::before, .site-header, .workflow-stage { display: none; }
+      .mobile-sequence { display: grid; }
+      section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" data-od-id="site-header">
+    <nav class="container nav" aria-label="Primary navigation" data-od-id="primary-navigation">
+      <a class="wordmark" href="#top" data-od-id="brand-wordmark">Field Ledger</a>
+      <div class="nav-links">
+        <a href="#workflow">MRP-ANDROID</a>
+        <a href="#career">Career</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" data-od-id="identity-hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">Asim Merchant / Senior Engineer</span>
+            <h1 data-od-id="hero-heading">Software that survives the field.</h1>
+            <p class="lead">From embedded clocks to factory floors, I build reliable systems around physical constraints.</p>
+            <a class="text-link" href="#workflow" data-od-id="explore-workflow-link">Follow the MRP record ↓</a>
+          </div>
+          <aside class="identity-note" aria-label="Engineering focus" data-od-id="identity-note">
+            <div>
+              <strong>FLAGSHIP / MRP-ANDROID</strong>
+              <p>A field workflow shaped by Bluetooth printing, offline operation, QR capture, synchronization, and reliability.</p>
+            </div>
+            <div class="constraint-line" aria-label="Engineering progression">
+              <span>PHYSICAL</span><span>RELIABLE</span><span>ASSISTED</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="workflow" id="workflow" data-od-id="mrp-workflow">
+      <div class="container workflow-intro">
+        <h2 data-od-id="workflow-heading">A record has work to do.</h2>
+        <p class="lead">The interface is only one part. The record must be captured, retained without a connection, reconciled across devices, and printed over Bluetooth.</p>
+      </div>
+
+      <div class="container workflow-stage" id="workflowStage">
+        <span class="workflow-marker" data-marker="0" aria-hidden="true"></span>
+        <span class="workflow-marker" data-marker="1" aria-hidden="true"></span>
+        <span class="workflow-marker" data-marker="2" aria-hidden="true"></span>
+        <span class="workflow-marker" data-marker="3" aria-hidden="true"></span>
+        <div class="workflow-sticky">
+          <div>
+            <div class="step-copy" aria-live="polite">
+              <article class="step-panel active" data-panel="0" data-od-id="workflow-step-capture">
+                <span class="step-index">CAPTURE</span>
+                <h3>Start with the physical item.</h3>
+                <p>A QR workflow turns an object in the field into a record that can move through the system.</p>
+              </article>
+              <article class="step-panel" data-panel="1" data-od-id="workflow-step-offline">
+                <span class="step-index">HOLD LOCALLY</span>
+                <h3>Keep work moving offline.</h3>
+                <p>The record enters a local queue so the workflow does not depend on a perfect connection.</p>
+              </article>
+              <article class="step-panel" data-panel="2" data-od-id="workflow-step-sync">
+                <span class="step-index">RECONCILE</span>
+                <h3>Resolve the shared ledger.</h3>
+                <p>Multi-device synchronization brings field records back into a coherent operational view.</p>
+              </article>
+              <article class="step-panel" data-panel="3" data-od-id="workflow-step-print">
+                <span class="step-index">PRINT</span>
+                <h3>Return to the physical world.</h3>
+                <p>Bluetooth printing completes the loop with a label or receipt at the point of work.</p>
+              </article>
+            </div>
+            <div class="step-tabs" aria-label="Workflow steps">
+              <button class="step-tab" type="button" data-step="0" aria-current="step" aria-label="Show capture step">01</button>
+              <button class="step-tab" type="button" data-step="1" aria-label="Show offline queue step">02</button>
+              <button class="step-tab" type="button" data-step="2" aria-label="Show synchronization step">03</button>
+              <button class="step-tab" type="button" data-step="3" aria-label="Show Bluetooth print step">04</button>
+            </div>
+          </div>
+
+          <div class="scene-shell" aria-label="Physical workflow diagram showing a record moving from QR card to phone, ledger, and printer">
+            <div class="scene" id="workflowScene" data-step="0">
+              <div class="field-mat"></div>
+              <div class="route-line"></div>
+              <div class="phone"><div class="phone-screen"><div></div><div class="scan-frame">SCAN<br>RECORD</div><div class="queue-mark"></div></div></div>
+              <div class="qr-card" aria-label="Decorative non-scannable QR pattern"><div class="qr-pattern"></div><small>FIELD ITEM<br>DEMO PATTERN</small></div>
+              <div class="ledger"><div class="ledger-lines"><i></i><i></i><i></i><i></i></div></div>
+              <div class="printer"><div class="receipt"></div></div>
+              <div class="record-chip" aria-hidden="true">REC</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container mobile-sequence" aria-label="MRP-ANDROID workflow sequence">
+        <article class="mobile-step"><div class="glyph">QR</div><div><h3>Capture</h3><p>Use a QR workflow to connect a physical item to its record.</p></div></article>
+        <article class="mobile-step"><div class="glyph">LOCAL</div><div><h3>Hold locally</h3><p>Queue the record offline so field work can continue through connectivity gaps.</p></div></article>
+        <article class="mobile-step"><div class="glyph">SYNC</div><div><h3>Reconcile</h3><p>Synchronize records across devices and restore a coherent shared view.</p></div></article>
+        <article class="mobile-step"><div class="glyph">PRINT</div><div><h3>Return to field</h3><p>Send the final record to a compact printer over Bluetooth.</p></div></article>
+      </div>
+    </section>
+
+    <section class="case-study" id="mrp-case-study" data-od-id="mrp-case-study">
+      <div class="container">
+        <header class="case-head">
+          <span class="eyebrow">MRP-ANDROID / DEEP CASE</span>
+          <h2 data-od-id="case-study-heading">Reliability is the product.</h2>
+        </header>
+        <div class="evidence-grid">
+          <div class="evidence-main">
+            <p>The hard part is not drawing a screen. It is protecting the transaction as it crosses unreliable boundaries.</p>
+            <dl class="evidence-list">
+              <div class="evidence-item" data-od-id="evidence-capture"><dt>INPUT</dt><dd>QR workflows connect physical handling to a structured mobile record.</dd></div>
+              <div class="evidence-item" data-od-id="evidence-offline"><dt>CONTINUITY</dt><dd>Offline behavior keeps the workflow available when the network is not.</dd></div>
+              <div class="evidence-item" data-od-id="evidence-sync"><dt>CONSISTENCY</dt><dd>Multi-device synchronization brings distributed records back together.</dd></div>
+              <div class="evidence-item" data-od-id="evidence-print"><dt>OUTPUT</dt><dd>Bluetooth printing closes the digital and physical loop at the point of work.</dd></div>
+              <div class="evidence-item" data-od-id="evidence-quality"><dt>QUALITY</dt><dd>Performance and reliability are treated as workflow requirements, not finishing work.</dd></div>
+            </dl>
+          </div>
+          <aside class="case-aside" data-od-id="case-boundaries">
+            <h3>Boundary conditions</h3>
+            <p>The case is intentionally framed by verified capabilities. It makes no claim about scale, users, revenue, or an undisclosed architecture.</p>
+            <div class="constraint-tags" aria-label="Verified capabilities"><span>Bluetooth</span><span>Offline</span><span>Multi-device</span><span>QR</span><span>Printing</span></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="career" id="career" data-od-id="career-evolution">
+      <div class="container">
+        <header>
+          <h2 data-od-id="career-heading">Constraints changed. The method held.</h2>
+          <p class="lead">Physical limits became systems reliability, then application software, with the same insistence on evidence.</p>
+        </header>
+        <div class="career-track">
+          <article class="role" data-od-id="role-xilinx"><time>2018-2021</time><h3>Collabera / Xilinx</h3><p>Embedded, Linux, and RTOS lab engineering across Zynq and MPSoC, peripherals, PMU and FSBL, QEMU, and automation.</p></article>
+          <article class="role" data-od-id="role-siemens"><time>2021-2022</time><h3>Siemens</h3><p>Railway interlocking with ST-IEC 61131, Ada, and C++. Built a Python pipeline from validated ST modules to compiled C++ execution.</p></article>
+          <article class="role" data-od-id="role-landis"><time>2022-2024</time><h3>Landis+Gyr</h3><p>C and Python on EmbOS, Wi-SUN MAC synchronization, and battery analysis. Estimated battery life moved from 11 to 20 years; compensation handled 20°C/hour drift without extra power.</p></article>
+          <article class="role" data-od-id="role-bounteous"><time>2025-PRESENT</time><h3>Bounteous x Accolite</h3><p>Java and React software connected to corrugated-box manufacturing machines, production, inventory, and minimal-downtime operations.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="current" data-od-id="current-manufacturing-work">
+      <div class="container current-grid">
+        <div class="current-copy">
+          <h2 data-od-id="current-work-heading">Software beside the machine.</h2>
+          <p class="lead">Current work connects application software to corrugated-box manufacturing operations.</p>
+        </div>
+        <article class="machine-sheet" data-od-id="manufacturing-system-sheet">
+          <h3>Production information loop</h3>
+          <div class="machine-flow" aria-label="Machine to software to operator information flow"><b>MACHINE</b><span>→</span><b>JAVA + REACT</b><span>→</span><b>OPERATIONS</b></div>
+          <p>The software talks to manufacturing equipment, exposes production and inventory information, and supports work where downtime must remain minimal.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="philosophy" data-od-id="ai-workflow-philosophy">
+      <div class="container philosophy-grid">
+        <div>
+          <h2 data-od-id="ai-philosophy-heading">AI belongs inside the engineering loop.</h2>
+        </div>
+        <ol class="principles">
+          <li><b>1</b><span>Use assistance to widen exploration, not to lower the evidence bar.</span></li>
+          <li><b>2</b><span>Keep system constraints and failure modes visible in every generated solution.</span></li>
+          <li><b>3</b><span>Let tests, measurements, and operational behavior decide what survives.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" data-od-id="contact-section">
+      <div class="container contact-grid">
+        <h2 data-od-id="contact-heading">Bring me the hard boundary.</h2>
+        <div class="contact-action">
+          <a class="btn btn-primary" href="mailto:asim@example.com?subject=Field%20Ledger%20inquiry" data-od-id="contact-button">Start a conversation</a>
+          <small>Replace the placeholder email before publishing.</small>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer data-od-id="site-footer">
+    <div class="container footer-row"><span>FIELD LEDGER / ASIM MERCHANT</span><span>ENGINEERING FOR REAL CONDITIONS</span></div>
+  </footer>
+
+  <noscript><div class="container" style="padding:16px 0">The complete case study remains readable. Enable JavaScript for the scroll-linked workflow scene.</div></noscript>
+  <script>
+    (() => {
+      const stage = document.getElementById('workflowStage');
+      const scene = document.getElementById('workflowScene');
+      const panels = [...document.querySelectorAll('[data-panel]')];
+      const tabs = [...document.querySelectorAll('.step-tab')];
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let current = 0;
+
+      function setStep(next) {
+        const step = Math.max(0, Math.min(3, next));
+        if (step === current && scene.dataset.step === String(step)) return;
+        current = step;
+        scene.dataset.step = String(step);
+        panels.forEach((panel, index) => panel.classList.toggle('active', index === step));
+        tabs.forEach((tab, index) => index === step ? tab.setAttribute('aria-current', 'step') : tab.removeAttribute('aria-current'));
+      }
+
+      const markers = [...document.querySelectorAll('[data-marker]')];
+      const observer = new IntersectionObserver((entries) => {
+        if (reduced || window.innerWidth <= 900) return;
+        entries.forEach(entry => {
+          if (entry.isIntersecting) setStep(Number(entry.target.dataset.marker));
+        });
+      }, { rootMargin: '-48% 0px -48% 0px', threshold: 0 });
+      markers.forEach(marker => observer.observe(marker));
+
+      tabs.forEach(tab => tab.addEventListener('click', () => {
+        const step = Number(tab.dataset.step);
+        setStep(step);
+        const top = stage.offsetTop + step * ((stage.offsetHeight - window.innerHeight) / 3);
+        window.scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' });
+      }));
+
+      setStep(0);
+    })();
+  </script>
+</body>
+</html>
