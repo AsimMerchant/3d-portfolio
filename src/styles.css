@@ -406,21 +406,29 @@ button {
 
 .scene-loading span {
   position: relative;
-  width: 92px;
-  height: 92px;
+  width: 68px;
+  height: 68px;
   border: 1px solid var(--copper);
-  border-radius: 50%;
+  border-radius: 7px;
+  box-shadow: 14px 14px 0 rgba(232, 154, 39, .16);
+  transform: rotate(32deg);
 }
 
 .scene-loading span::after {
   position: absolute;
-  top: 50%;
-  right: -3px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
+  inset: 18px;
+  border-radius: 3px;
   background: var(--signal);
   content: "";
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 .signal-fallback {

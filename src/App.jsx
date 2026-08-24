@@ -173,12 +173,12 @@ function Hero() {
             </div>
           </div>
         </div>
-        <div className="scene-wrap" aria-label="Interactive reference clock becoming a layered software system">
+        <div className="scene-wrap" aria-label="Interactive abstract cube sculpture">
           {sceneReady ? (
-            <Suspense fallback={<div className="scene-loading" aria-label="Loading interactive system model"><span /></div>}>
+            <Suspense fallback={<div className="scene-loading" aria-label="Loading abstract sculpture"><span /></div>}>
               <SignalScene />
             </Suspense>
-          ) : <div className="scene-loading" aria-label="Loading interactive system model"><span /></div>}
+          ) : <div className="scene-loading" aria-label="Loading abstract sculpture"><span /></div>}
         </div>
         <div className="hero-chapter" aria-hidden="true">
           <span>{heroStages[stageIndex][0]} / 06</span>
@@ -186,7 +186,7 @@ function Hero() {
           <p>{heroStages[stageIndex][2]}</p>
           <i style={{ '--stage': stageIndex + 1 }} />
         </div>
-        <div className="scroll-cue" aria-hidden="true"><span /> Scroll to separate the layers</div>
+        <div className="scroll-cue" aria-hidden="true"><span /> Scroll to shift the form</div>
       </div>
     </section>
   )
