@@ -1,0 +1,345 @@
+.world-prototype {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #817c6f;
+  color: #f4efe5;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.world-prototype canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.world-prototype__header {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 24px 28px;
+  pointer-events: none;
+}
+
+.world-prototype__header > a {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgb(244 239 229 / 45%);
+  color: inherit;
+  font-weight: 800;
+  text-decoration: none;
+  pointer-events: auto;
+}
+
+.world-prototype__header > div {
+  display: grid;
+  justify-items: end;
+  gap: 5px;
+  text-transform: uppercase;
+}
+
+.world-prototype__header span,
+.world-prototype__controls span {
+  font: 600 10px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.16em;
+  opacity: 0.72;
+}
+
+.world-prototype__header strong {
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+}
+
+.world-prototype__controls {
+  position: absolute;
+  bottom: 25px;
+  left: 28px;
+  display: grid;
+  gap: 5px;
+  padding: 14px 16px;
+  border: 1px solid rgb(244 239 229 / 35%);
+  background: rgb(21 23 21 / 68%);
+  backdrop-filter: blur(10px);
+}
+
+.world-prototype__controls strong {
+  font: 700 13px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.08em;
+}
+
+.world-prototype__controls small {
+  color: rgb(244 239 229 / 70%);
+}
+
+.world-interaction-prompt {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 13px;
+  border: 1px solid rgb(215 154 66 / 55%);
+  background: rgb(13 17 16 / 86%);
+  color: #f4efe5;
+  font: 700 9px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: translateX(-50%);
+}
+
+.world-interaction-prompt kbd {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border: 1px solid rgb(244 239 229 / 55%);
+  background: #d79a42;
+  color: #151715;
+  font: inherit;
+}
+
+.world-prototype__note {
+  position: absolute;
+  right: 28px;
+  bottom: 25px;
+  max-width: 320px;
+  margin: 0;
+  color: rgb(244 239 229 / 76%);
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: right;
+}
+
+.world-renderer-error {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  display: grid;
+  width: min(360px, calc(100vw - 40px));
+  gap: 8px;
+  padding: 20px;
+  border: 1px solid rgb(215 154 66 / 70%);
+  background: rgb(13 17 16 / 94%);
+  color: #f4efe5;
+  transform: translate(-50%, -50%);
+}
+
+.world-renderer-error span {
+  color: rgb(244 239 229 / 72%);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.world-renderer-error button {
+  justify-self: start;
+  padding: 8px 11px;
+  border: 1px solid rgb(244 239 229 / 35%);
+  background: #d79a42;
+  color: #151715;
+  font: 700 10px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  cursor: pointer;
+}
+
+.world-workshop-guide {
+  position: absolute;
+  right: 28px;
+  bottom: 25px;
+  width: min(360px, calc(100vw - 56px));
+  padding: 16px 18px;
+  border: 1px solid rgb(244 239 229 / 32%);
+  background: rgb(13 17 16 / 82%);
+  backdrop-filter: blur(12px);
+}
+
+.world-workshop-guide > span,
+.world-workshop-guide li {
+  font: 600 8px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.09em;
+}
+
+.world-workshop-guide > span,
+.world-workshop-guide li b {
+  color: #d79a42;
+}
+
+.world-workshop-guide > strong {
+  display: block;
+  margin-top: 5px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+.world-workshop-guide p {
+  margin: 8px 0 12px;
+  color: rgb(244 239 229 / 72%);
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.world-workshop-guide ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.world-workshop-guide li {
+  display: flex;
+  gap: 7px;
+  color: rgb(244 239 229 / 82%);
+}
+
+.world-building-label,
+.world-garden-label,
+.world-room-note,
+.world-zone-label {
+  display: grid;
+  gap: 4px;
+  min-width: 165px;
+  padding: 10px 12px;
+  border: 1px solid rgb(239 225 195 / 40%);
+  background: rgb(22 24 22 / 82%);
+  color: #f1e8d8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.world-building-label span,
+.world-garden-label span,
+.world-room-note strong {
+  font-size: 12px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.world-building-label small,
+.world-garden-label small,
+.world-room-note span,
+.world-zone-label small {
+  color: #d79a42;
+  font-size: 8px;
+  letter-spacing: 0.1em;
+}
+
+.world-boot-terminal {
+  display: grid;
+  width: 210px;
+  padding: 14px;
+  border: 1px solid rgb(116 222 217 / 48%);
+  background: #071313;
+  color: #a9d8d4;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  box-shadow: inset 0 0 28px rgb(44 180 176 / 10%);
+  pointer-events: none;
+}
+
+.world-boot-terminal > span {
+  color: rgb(169 216 212 / 52%);
+  font-size: 7px;
+  letter-spacing: 0.12em;
+}
+
+.world-boot-terminal > strong {
+  margin-top: 10px;
+  color: #e6a33b;
+  font-size: 17px;
+  letter-spacing: 0.08em;
+}
+
+.world-boot-terminal > b {
+  margin-top: 3px;
+  color: #dbe8e5;
+  font-size: 9px;
+}
+
+.world-boot-terminal p {
+  min-height: 31px;
+  margin: 7px 0 10px;
+  color: rgb(169 216 212 / 72%);
+  font-size: 7px;
+  line-height: 1.5;
+}
+
+.world-boot-terminal ol {
+  display: flex;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.world-boot-terminal li {
+  flex: 1;
+  padding-top: 5px;
+  border-top: 2px solid #26312d;
+  color: rgb(169 216 212 / 35%);
+  font-size: 6px;
+}
+
+.world-boot-terminal li.is-complete {
+  border-color: #e6a33b;
+  color: #e6a33b;
+}
+
+.world-zone-label {
+  grid-template-columns: auto 1fr;
+  min-width: 112px;
+  padding: 7px 9px;
+  border-color: rgb(215 154 66 / 48%);
+  background: rgb(13 17 16 / 78%);
+  box-shadow: 0 8px 30px rgb(0 0 0 / 22%);
+}
+
+.world-zone-label b {
+  grid-row: 1 / 3;
+  align-self: center;
+  padding-right: 7px;
+  color: #d79a42;
+  font-size: 9px;
+}
+
+.world-zone-label span {
+  font-size: 8px;
+  letter-spacing: 0.06em;
+}
+
+.world-zone-label small {
+  font-size: 6px;
+  letter-spacing: 0.05em;
+  text-transform: none;
+}
+
+.world-sign {
+  display: grid;
+  min-width: 165px;
+  color: #f4ead7;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.world-sign strong {
+  font-size: 8px;
+  letter-spacing: 0.06em;
+}
+
+.world-sign span {
+  margin-top: 2px;
+  color: #d7a14c;
+  font-size: 6px;
+}
+
+@media (max-width: 700px) {
+  .world-prototype__header { padding: 16px; }
+  .world-prototype__controls { bottom: 16px; left: 16px; }
+  .world-prototype__note { display: none; }
+  .world-workshop-guide { right: 16px; bottom: 106px; }
+}

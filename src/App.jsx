@@ -3,12 +3,42 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 const SignalScene = lazy(() => import('./components/SignalScene.jsx'))
 
 const heroStages = [
-  ['01', 'Reference', 'A stable signal starts the system.'],
-  ['02', 'Hardware', 'Physical timing, power, and interfaces.'],
-  ['03', 'Coordination', 'Independent nodes agree on state.'],
-  ['04', 'Services', 'System constraints become software.'],
-  ['05', 'Field', 'The software crosses back into hardware.'],
-  ['06', 'Review', 'AI accelerates the loop; judgment closes it.'],
+  {
+    number: '01',
+    label: 'Reference',
+    title: 'Everything starts from a stable reference.',
+    text: 'A crystal, an RTC, a clock that drifts with temperature. Before any system can be trusted, something in it has to keep honest time.',
+  },
+  {
+    number: '02',
+    label: 'Hardware',
+    title: 'First the constraints are physical.',
+    text: 'Boot flows, peripherals, power budgets, bare metal and FreeRTOS. The machine does not care what you intended — only what you wrote.',
+  },
+  {
+    number: '03',
+    label: 'Coordination',
+    title: 'Then separate parts have to agree.',
+    text: 'Wi-SUN MAC timing across a radio mesh, and railway interlocking where two nodes disagreeing about state is not a bug report — it is a train.',
+  },
+  {
+    number: '04',
+    label: 'Services',
+    title: 'The same constraints move up into software.',
+    text: 'Java and React talking to corrugated-box manufacturing machinery. The deadlines are softer; the reasoning is identical.',
+  },
+  {
+    number: '05',
+    label: 'Field',
+    title: 'And then it crosses back into hardware.',
+    text: 'MRP-ANDROID: one phone, one Bluetooth thermal printer, no internet. Software that has to survive a warehouse rather than a staging server.',
+  },
+  {
+    number: '06',
+    label: 'Review',
+    title: 'AI opens the loop. Judgment closes it.',
+    text: 'I plan and implement faster with AI in the workflow. What has not changed is that something still has to be responsible for whether it is correct.',
+  },
 ]
 
 const evolution = [
@@ -140,6 +170,7 @@ function Hero() {
       if (!chapter) return
       const distance = Math.max(1, chapter.offsetHeight - window.innerHeight)
       const progress = Math.min(1, Math.max(0, -chapter.getBoundingClientRect().top / distance))
+      // Each chapter holds for a full band of scroll rather than a single wheel notch.
       setStageIndex(Math.min(heroStages.length - 1, Math.floor(progress * heroStages.length)))
     }
     updateStage()
@@ -155,7 +186,7 @@ function Hero() {
     <section className="hero" id="top" aria-labelledby="hero-title">
       <div className="hero-sticky">
         <div className="hero-copy page-grid">
-          <div className="hero-text">
+          <div className="hero-text" data-dimmed={stageIndex > 0 ? 'true' : 'false'}>
             <p className="eyebrow">Senior engineer · embedded to AI-assisted software</p>
             <h1 id="hero-title">I build systems<br />that stay <em>in sync.</em></h1>
             <p className="hero-intro">
@@ -173,20 +204,32 @@ function Hero() {
             </div>
           </div>
         </div>
-        <div className="scene-wrap" aria-label="Interactive reference clock becoming a layered software system">
+        <div className="scene-wrap" aria-label="A field of independent timing elements coupling into phase lock">
           {sceneReady ? (
             <Suspense fallback={<div className="scene-loading" aria-label="Loading interactive system model"><span /></div>}>
               <SignalScene />
             </Suspense>
           ) : <div className="scene-loading" aria-label="Loading interactive system model"><span /></div>}
         </div>
-        <div className="hero-chapter" aria-hidden="true">
-          <span>{heroStages[stageIndex][0]} / 06</span>
-          <strong>{heroStages[stageIndex][1]}</strong>
-          <p>{heroStages[stageIndex][2]}</p>
-          <i style={{ '--stage': stageIndex + 1 }} />
+        {/* All six chapters stay in the DOM for screen readers and indexing;
+            scroll position decides which one is visible. */}
+        <div className="hero-chapters page-grid" data-stage={stageIndex}>
+          <ol className="hero-chapter-list">
+            {heroStages.map((stage, index) => (
+              <li key={stage.number} className="hero-chapter" data-active={index === stageIndex ? 'true' : 'false'}>
+                <p className="hero-chapter-index"><span>{stage.number}</span> / 06 · {stage.label}</p>
+                <h2>{stage.title}</h2>
+                <p className="hero-chapter-text">{stage.text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
-        <div className="scroll-cue" aria-hidden="true"><span /> Scroll to separate the layers</div>
+        <div className="hero-ticks" data-stage={stageIndex} aria-hidden="true">
+          {heroStages.map((stage, index) => (
+            <i key={stage.number} data-state={index === stageIndex ? 'on' : index < stageIndex ? 'past' : 'off'} />
+          ))}
+        </div>
+        <div className="scroll-cue" data-dimmed={stageIndex > 0 ? 'true' : 'false'} aria-hidden="true"><span /> Scroll to bring the field into phase</div>
       </div>
     </section>
   )
@@ -377,7 +420,7 @@ function Contact() {
         <a className="contact-email" href="mailto:asimthatsme@gmail.com">asimthatsme@gmail.com <span aria-hidden="true">↗</span></a>
         <div className="contact-links">
           <a href="https://github.com/AsimMerchant" target="_blank" rel="noreferrer">GitHub</a>
-          <a href="https://www.linkedin.com/in/asim-merchant-baaa0684/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="https://www.linkedin.com/in/asimmerchant/" target="_blank" rel="noreferrer">LinkedIn</a>
           <a href="/Asim-Merchant-Resume.pdf" target="_blank">Résumé</a>
         </div>
       </div>
